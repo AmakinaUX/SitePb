@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Amakina Design System - Industrial Tech Theme */
+    --background: 220 20% 97%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Primary - Amakina Green */
+    --primary: 145 63% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 145 70% 50%;
+
+    /* Secondary - Industrial Gray */
+    --secondary: 220 10% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 145 63% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 145 63% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom Amakina tokens */
+    --industrial-dark: 220 25% 10%;
+    --industrial-medium: 220 15% 20%;
+    --steel: 220 10% 75%;
+    --steel-dark: 220 10% 55%;
+    --steel-400: 220 10% 65%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 25% 10%) 0%, hsl(220 20% 18%) 50%, hsl(145 30% 15%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(145 63% 42%) 0%, hsl(145 70% 50%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 97%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 25% 10% / 0.1);
+    --shadow-glow: 0 0 40px hsl(145 63% 42% / 0.3);
+    --shadow-card: 0 10px 40px -10px hsl(220 25% 10% / 0.15);
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 145 63% 45%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 220 15% 25%;
+    --secondary-foreground: 220 10% 95%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 145 63% 45%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 145 63% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .bg-card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(145 63% 42% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(145 63% 42% / 0.5);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Conveyor Belt Animations */
+@keyframes conveyor {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-320px);
+  }
+}
+
+@keyframes conveyor-forward {
+  from {
+    transform: translateX(-320px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes conveyor-reverse {
+  from {
+    transform: translateX(-240px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes product-move {
+  from {
+    transform: translateX(-50px);
+  }
+  to {
+    transform: translateX(calc(100vw + 50px));
+  }
+}
+
+@keyframes product-move-reverse {
+  from {
+    transform: translateX(calc(100vw + 50px));
+  }
+  to {
+    transform: translateX(-50px);
+  }
+}
+
+.animate-conveyor {
+  animation: conveyor 8s linear infinite;
+}
+
+.animate-conveyor-forward {
+  animation: conveyor-forward 1.9s linear infinite;
+}
+
+.animate-conveyor-reverse {
+  animation: conveyor-reverse 8s linear infinite;
+}
+
+.animate-product1 {
+  animation: product-move 12s linear infinite;
+}
+
+.animate-product2 {
+  animation: product-move 12s linear infinite;
+  animation-delay: -2.4s;
+}
+
+.animate-product3 {
+  animation: product-move 12s linear infinite;
+  animation-delay: -4.8s;
+}
+
+.animate-product4 {
+  animation: product-move 12s linear infinite;
+  animation-delay: -7.2s;
+}
+
+.animate-product5 {
+  animation: product-move 12s linear infinite;
+  animation-delay: -9.6s;
+}
+
+.animate-product-top1 {
+  animation: product-move-reverse 15s linear infinite;
+}
+
+.animate-product-top2 {
+  animation: product-move-reverse 15s linear infinite;
+  animation-delay: -5s;
+}
+
+.animate-product-top3 {
+  animation: product-move-reverse 15s linear infinite;
+  animation-delay: -10s;
+}
+
+/* Vertical Conveyor Animations - Moving down with crates */
+@keyframes conveyor-vertical {
+  from {
+    transform: translateY(-480px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes vertical-product-move {
+  from {
+    transform: translateY(-60px);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-conveyor-vertical {
+  animation: conveyor-vertical 9.5s linear infinite;
+}
+
+.animate-vertical-crate1 {
+  animation: vertical-product-move 20s linear infinite;
+}
+
+.animate-vertical-crate2 {
+  animation: vertical-product-move 20s linear infinite;
+  animation-delay: -4s;
+}
+
+.animate-vertical-crate3 {
+  animation: vertical-product-move 20s linear infinite;
+  animation-delay: -8s;
+}
+
+.animate-vertical-crate4 {
+  animation: vertical-product-move 20s linear infinite;
+  animation-delay: -12s;
+}
+
+.animate-vertical-crate5 {
+  animation: vertical-product-move 20s linear infinite;
+  animation-delay: -16s;
+}
